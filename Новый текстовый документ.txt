@@ -1,0 +1,197 @@
+using System;
+using System.Data;
+using System.Data.OleDb;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Sudoku
+{
+    public partial class Sudoku : Form
+    {
+        // Строка подключения к вашей базе данных accdb
+        // Файл базы должен лежать в папке bin/Debug рядом с .exe
+        private string connectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=Standard ACE DB.accdb;";
+        
+        // Матрицы для хранения состояния игры
+        private int[,] solutionBoard = new int[9, 9]; // Полное решенное поле
+        private int[,] playableBoard = new int[9, 9]; // Поле с "дырами" для игрока
+
+        public Sudoku()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            SetupSudokuGrid();
+            AttachDifficultyEvents();
+        }
+
+        // 1. НАСТРОЙКА СЕТКИ ДЛЯ ВЫГЛЯДА СУДОКУ
+        private void SetupSudokuGrid()
+        {
+            dataGridView1.ColumnCount = 9;
+            dataGridView1.RowCount = 9;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AllowUserToResizeColumns = false;
+            dataGridView1.AllowUserToResizeRows = false;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.ColumnHeadersVisible = false;
+
+            // Делаем ячейки квадратными
+            int cellSize = dataGridView1.Width / 9;
+            for (int i = 0; i < 9; i++)
+            {
+                dataGridView1.Columns[i].Width = cellSize;
+                dataGridView1.Rows[i].Height = cellSize;
+                dataGridView1.Columns[i].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                dataGridView1.Columns[i].DefaultCellStyle.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            }
+
+            // Отрисовка жирных линий 3х3
+            dataGridView1.CellPaint += DataGridView1_CellPaint;
+        }
+
+        private void DataGridView1_CellPaint(object sender, DataGridViewCellPaintEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            e.Paint(e.ClipBounds, DataGridViewPaintParts.All & ~DataGridViewPaintParts.Border);
+
+            using (Pen thickPen = new Pen(Color.Black, 3))
+            using (Pen thinPen = new Pen(Color.Gray, 1))
+            {
+                // Верхняя и нижняя границы секторов 3х3
+                int top = (e.RowIndex % 3 == 0) ? e.CellBounds.Top : -1;
+                int bottom = (e.RowIndex == 8) ? e.CellBounds.Bottom : -1;
+                int left = (e.ColumnIndex % 3 == 0) ? e.CellBounds.Left : -1;
+                int right = (e.ColumnIndex == 8) ? e.CellBounds.Right : -1;
+
+                // Рисуем жирные разделители блоков
+                if (top != -1) e.Graphics.DrawLine(thickPen, e.CellBounds.Left, e.CellBounds.Top, e.CellBounds.Right, e.CellBounds.Top);
+                if (left != -1) e.Graphics.DrawLine(thickPen, e.CellBounds.Left, e.CellBounds.Top, e.CellBounds.Left, e.CellBounds.Bottom);
+                if (bottom != -1) e.Graphics.DrawLine(thickPen, e.CellBounds.Left, e.CellBounds.Bottom, e.CellBounds.Right, e.CellBounds.Bottom);
+                if (right != -1) e.Graphics.DrawLine(thickPen, e.CellBounds.Right, e.CellBounds.Top, e.CellBounds.Right, e.CellBounds.Bottom);
+            }
+            e.Handled = true;
+        }
+
+        // 2. АЛГОРИТМ РАНДОМНОЙ ГЕНЕРАЦИИ (Метод перемешивания основы)
+        private void GenerateNewGame(int cellsToRemove)
+        {
+            // Базовый корректный квадрат Судоку
+            int[,] baseMatrix = {
+                {1,2,3, 4,5,6, 7,8,9}, {4,5,6, 7,8,9, 1,2,3}, {7,8,9, 1,2,3, 4,5,6},
+                {2,3,1, 5,6,4, 8,9,7}, {5,6,4, 8,9,7, 2,3,1}, {8,9,7, 2,3,1, 5,6,4},
+                {3,1,2, 6,4,5, 9,7,8}, {6,4,5, 9,7,8, 3,1,2}, {9,7,8, 3,1,2, 6,4,5}
+            };
+
+            Random rand = new Random();
+
+            // Перемешиваем строки и столбцы внутри районов 3х3 (сохраняет правила Судоку)
+            for (int i = 0; i < 50; i++)
+            {
+                int area = rand.Next(3) * 3;
+                int line1 = area + rand.Next(3);
+                int line2 = area + rand.Next(3);
+
+                // Меняем местами строки
+                for (int col = 0; i < 9; i++)
+                {
+                    int temp = baseMatrix[line1, col];
+                    baseMatrix[line1, col] = baseMatrix[line2, col];
+                    baseMatrix[line2, col] = temp;
+                }
+            }
+
+            // Копируем результат в решение
+            Array.Copy(baseMatrix, solutionBoard, baseMatrix.Length);
+            Array.Copy(baseMatrix, playableBoard, baseMatrix.Length);
+
+            // Удаляем случайные ячейки в зависимости от сложности
+            int removed = 0;
+            while (removed < cellsToRemove)
+            {
+                int r = rand.Next(9);
+                int c = rand.Next(9);
+                if (playableBoard[r, c] != 0)
+                {
+                    playableBoard[r, c] = 0;
+                    removed++;
+                }
+            }
+
+            // Отображаем на экране
+            DisplayBoard();
+        }
+
+        private void DisplayBoard()
+        {
+            for (int r = 0; r < 9; r++)
+            {
+                for (int c = 0; c < 9; c++)
+                {
+                    if (playableBoard[r, c] == 0)
+                    {
+                        dataGridView1.Rows[r].Cells[c].Value = "";
+                        dataGridView1.Rows[r].Cells[c].ReadOnly = false;
+                        dataGridView1.Rows[r].Cells[c].Style.ForeColor = Color.Blue; // Цифры игрока — синие
+                    }
+                    else
+                    {
+                        dataGridView1.Rows[r].Cells[c].Value = playableBoard[r, r].ToString();
+                        dataGridView1.Rows[r].Cells[c].ReadOnly = true;
+                        dataGridView1.Rows[r].Cells[c].Style.ForeColor = Color.Black; // Изначальные — черные
+                    }
+                }
+            }
+        }
+
+        // 3. ПОДКЛЮЧЕНИЕ СЛОЖНОСТИ К КНОПКАМ И СОХРАНЕНИЕ В БД
+        private void AttachDifficultyEvents()
+        {
+            btnEasy.Click += (s, e) => { GenerateNewGame(30); SaveGameToDatabase("Легкий"); };
+            btnAverage.Click += (s, e) => { GenerateNewGame(40); SaveGameToDatabase("Средний"); };
+            btnDifficult.Click += (s, e) => { GenerateNewGame(50); SaveGameToDatabase("Сложный"); };
+            btnExpert.Click += (s, e) => { GenerateNewGame(55); SaveGameToDatabase("Эксперт"); };
+            btnWorkshop.Click += (s, e) => { GenerateNewGame(60); SaveGameToDatabase("Мастер"); };
+            btnEpic.Click += (s, e) => { GenerateNewGame(65); SaveGameToDatabase("Эпическая"); };
+        }
+
+        // Пример записи сгенерированного поля в вашу таблицу "Sudokus"
+        private void SaveGameToDatabase(string difficultyName)
+        {
+            try
+            {
+                using (OleDbConnection conn = new OleDbConnection(connectionString))
+                {
+                    conn.Open();
+                    
+                    // Преобразуем поле в строку для хранения (81 символ, например: "530070000...")
+                    string boardString = "";
+                    for (int r = 0; r < 9; r++)
+                        for (int c = 0; c < 9; c++)
+                            boardString += playableBoard[r, c].ToString();
+
+                    // Запрос в таблицу Sudokus (названия полей взяты из структуры вашего файла .accdb)
+                    string query = "INSERT INTO Sudokus (D09;_AC4>:C, I_d_C@>25=L_A;>6=Pastb) VALUES (?, ?)";
+                    
+                    using (OleDbCommand cmd = new OleDbCommand(query, conn))
+                    {
+                        // Подставляем параметры (в Access важен именно порядок добавления)
+                        cmd.Parameters.AddWithValue("?", boardString);
+                        cmd.Parameters.AddWithValue("?", difficultyName); 
+                        
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Если база ещё не перенесена в папку приложения, временно глушим ошибку
+                Console.WriteLine("Ошибка сохранения в БД: " + ex.Message);
+            }
+        }
+    }
+}
