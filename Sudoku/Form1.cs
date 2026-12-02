@@ -2,24 +2,41 @@ namespace Sudoku
 {
     public partial class Sudoku : Form
     {
+
         private int[,] solutionBoard = new int[9, 9];
         private int[,] playableBoard = new int[9, 9];
         private bool[,] isInitialCell = new bool[9, 9];
 
+        private int errorCount = 0;
+
         private bool isPencilMode = false;
         private Random rand = new Random();
 
-        private Stack<(int row, int col, string oldValue, bool wasNote)> moveHistory = new Stack<(int, int, string, bool)>();
+        private Stack<MoveState> moveHistory = new Stack<MoveState>();
 
         private System.Windows.Forms.Timer gameTimer = new System.Windows.Forms.Timer();
         private int elapsedSeconds = 0;
         private bool isPaused = false;
         private Panel pnlPauseOverlay;
+        private class MoveState
+        {
+            public int Row, Col;
+            public string Value;
+            public int BoardValue;
+            public Color ForeColor;
+            public Font Font;
+        }
+        private int currentUserId;
+        private string currentUserLogin;
 
-        public Sudoku()
+        public Sudoku(int userId, string userLogin)
         {
             InitializeComponent();
             SetupTimerAndPause();
+
+            currentUserId = userId;
+            currentUserLogin = userLogin;
+            this.Text = $"Судоку - Игрок: {currentUserLogin}";
         }
 
         private void SetupTimerAndPause()
@@ -31,7 +48,7 @@ namespace Sudoku
             {
                 Location = dataGridView1.Location,
                 Size = dataGridView1.Size,
-                BackColor =Color.WhiteSmoke,
+                BackColor = Color.WhiteSmoke,
                 BorderStyle = BorderStyle.FixedSingle,
                 Visible = false,
             };
@@ -39,7 +56,7 @@ namespace Sudoku
             Label lblPause = new Label
             {
                 Dock = DockStyle.Fill,
-                TextAlign =ContentAlignment.MiddleLeft,
+                TextAlign = ContentAlignment.MiddleLeft,
                 ForeColor = Color.DimGray
             };
 
@@ -340,17 +357,22 @@ namespace Sudoku
         private void EnterNumber(int number)
         {
             if (dataGridView1.CurrentCell == null) return;
-
             int r = dataGridView1.CurrentCell.RowIndex;
             int c = dataGridView1.CurrentCell.ColumnIndex;
-
             if (isInitialCell[r, c]) return;
 
             var cell = dataGridView1.Rows[r].Cells[c];
-            string currentVal = cell.Value?.ToString() ?? "";
-            bool wasNote = cell.Style.Font?.Size < 12;
 
-            moveHistory.Push((r, c, currentVal, wasNote));
+            // СОХРАНЯЕМ СОСТОЯНИЕ ПЕРЕД ИЗМЕНЕНИЕМ
+            moveHistory.Push(new MoveState
+            {
+                Row = r,
+                Col = c,
+                Value = cell.Value?.ToString() ?? "",
+                BoardValue = playableBoard[r, c],
+                ForeColor = cell.Style.ForeColor,
+                Font = cell.Style.Font
+            });
 
             if (isPencilMode)
             {
@@ -358,9 +380,10 @@ namespace Sudoku
                 cell.Style.Font = new Font("Segoe UI", 8, FontStyle.Regular);
                 cell.Style.ForeColor = Color.DimGray;
 
+                string currentVal = cell.Value?.ToString() ?? "";
                 string numStr = number.ToString();
-                if (!wasNote) currentVal = "";
 
+                // Логика добавления/удаления заметки
                 if (currentVal.Contains(numStr))
                     currentVal = currentVal.Replace(numStr, "").Trim();
                 else
@@ -372,7 +395,6 @@ namespace Sudoku
             {
                 cell.Style.Font = new Font("Segoe UI", 16, FontStyle.Bold);
                 cell.Value = number.ToString();
-
                 playableBoard[r, c] = number;
 
                 if (number == solutionBoard[r, c])
@@ -383,6 +405,15 @@ namespace Sudoku
                 else
                 {
                     cell.Style.ForeColor = Color.Crimson;
+                    errorCount++;
+                    lblNum_of_errors.Text = $"Ошибки {errorCount} /3";
+
+                    if (errorCount >= 3)
+                    {
+                        MessageBox.Show("3 ошибки! Игра окончена.", "Поражение", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        dataGridView1.Enabled = false;
+                        gameTimer.Stop();
+                    }
                 }
             }
         }
@@ -396,8 +427,6 @@ namespace Sudoku
             if (isInitialCell[r, c]) return;
 
             var cell = dataGridView1.Rows[r].Cells[c];
-
-            moveHistory.Push((r, c, cell.Value?.ToString(), cell.Style.Font.Size < 12));
             cell.Value = "";
             playableBoard[r, c] = 0;
         }
@@ -419,7 +448,6 @@ namespace Sudoku
 
             var cell = dataGridView1.Rows[r].Cells[c];
 
-            moveHistory.Push((r, c, cell.Value?.ToString() ?? "", cell.Style.Font.Size < 12));
 
             int correctNum = solutionBoard[r, c];
             playableBoard[r, c] = correctNum;
@@ -434,28 +462,14 @@ namespace Sudoku
         private void BtnBack_Click(object sender, EventArgs e)
         {
             if (moveHistory.Count == 0) return;
+
             var lastMove = moveHistory.Pop();
-            var cell = dataGridView1.Rows[lastMove.row].Cells[lastMove.col];
-            cell.Value = lastMove.oldValue;
-            if (lastMove.wasNote)
-            {
-                cell.Style.Font = new Font("Segoe UI", 8, FontStyle.Regular);
-                cell.Style.ForeColor = Color.DimGray;
-                playableBoard[lastMove.row, lastMove.col] = 0;
-            }
-            else
-            {
-                cell.Style.Font = new Font("Segoe UI", 16, FontStyle.Bold);
-                if (int.TryParse(lastMove.oldValue, out int val))
-                {
-                    playableBoard[lastMove.row, lastMove.col] = val;
-                    cell.Style.ForeColor = (val == solutionBoard[lastMove.row, lastMove.col]) ? Color.RoyalBlue : Color.Crimson;
-                }
-                else
-                {
-                    playableBoard[lastMove.row, lastMove.col] = 0;
-                }
-            }
+            var cell = dataGridView1.Rows[lastMove.Row].Cells[lastMove.Col];
+
+            cell.Value = lastMove.Value;
+            playableBoard[lastMove.Row, lastMove.Col] = lastMove.BoardValue;
+            cell.Style.ForeColor = lastMove.ForeColor;
+            cell.Style.Font = lastMove.Font;
         }
         // Проверка победы
         private void CheckWinCondition()

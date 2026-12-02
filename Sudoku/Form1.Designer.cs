@@ -56,6 +56,7 @@
             point = new Label();
             btnPause = new Button();
             lblTimer = new Label();
+            lblNum_of_errors = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -277,7 +278,7 @@
             // 
             // label2
             // 
-            label2.Font = new Font("Script MT Bold", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Microsoft Sans Serif", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.Location = new Point(62, 19);
             label2.Name = "label2";
             label2.Size = new Size(131, 54);
@@ -308,7 +309,7 @@
             btnPause.AutoSize = true;
             btnPause.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             btnPause.Image = (Image)resources.GetObject("btnPause.Image");
-            btnPause.Location = new Point(725, 198);
+            btnPause.Location = new Point(721, 218);
             btnPause.Name = "btnPause";
             btnPause.Size = new Size(36, 36);
             btnPause.TabIndex = 24;
@@ -316,17 +317,26 @@
             // 
             // lblTimer
             // 
-            lblTimer.AutoSize = true;
-            lblTimer.Location = new Point(720, 169);
+            lblTimer.Location = new Point(709, 192);
             lblTimer.Name = "lblTimer";
-            lblTimer.Size = new Size(0, 15);
+            lblTimer.Size = new Size(63, 15);
             lblTimer.TabIndex = 25;
+            lblTimer.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblNum_of_errors
+            // 
+            lblNum_of_errors.Location = new Point(534, 192);
+            lblNum_of_errors.Name = "lblNum_of_errors";
+            lblNum_of_errors.Size = new Size(63, 15);
+            lblNum_of_errors.TabIndex = 26;
+            lblNum_of_errors.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Sudoku
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(822, 643);
+            Controls.Add(lblNum_of_errors);
             Controls.Add(lblTimer);
             Controls.Add(btnPause);
             Controls.Add(point);
@@ -390,5 +400,6 @@
         private Label point;
         private Button btnPause;
         private Label lblTimer;
+        private Label lblNum_of_errors;
     }
 }
