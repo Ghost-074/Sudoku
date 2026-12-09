@@ -132,5 +132,14 @@ namespace Sudoku
                 }
             }
         }
+
+        private void btnGuest_Click(object sender, EventArgs e)
+        {
+            CurrentUserId = 0;
+            CurrentUserLogin = "Гость";
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
     }
 }

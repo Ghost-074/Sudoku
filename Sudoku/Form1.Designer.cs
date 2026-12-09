@@ -51,14 +51,45 @@
             btnPencil = new Button();
             btnClue = new Button();
             panel1 = new Panel();
+            btnTournament = new Label();
+            lblUserStatus = new Label();
+            btnDailyChallenge = new Label();
+            lblClassica = new Label();
             label2 = new Label();
-            btnRegistration = new Button();
             point = new Label();
             btnPause = new Button();
             lblTimer = new Label();
             lblNum_of_errors = new Label();
+            btnNewGame = new Button();
+            btnSaveGame = new Button();
+            pnlOverlay = new Panel();
+            pnlVictoryCard = new Panel();
+            lblWinTime = new Label();
+            lblWinErrors = new Label();
+            btnPlayAgain = new Button();
+            label7 = new Label();
+            tableLayoutPanel2 = new TableLayoutPanel();
+            lblStatSeries = new Label();
+            label14 = new Label();
+            lblStatScore = new Label();
+            label12 = new Label();
+            lblStatTime = new Label();
+            label10 = new Label();
+            lblStatLevel = new Label();
+            label8 = new Label();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            lblTournScore = new Label();
+            label6 = new Label();
+            lblTournPlace = new Label();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
+            pnlOverlay.SuspendLayout();
+            pnlVictoryCard.SuspendLayout();
+            tableLayoutPanel2.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -137,13 +168,13 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.CellSelect;
-            dataGridView1.Size = new Size(400, 400);
+            dataGridView1.Size = new Size(450, 450);
             dataGridView1.TabIndex = 7;
             // 
             // btn1
             // 
             btn1.Font = new Font("Segoe UI", 36F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btn1.Location = new Point(547, 324);
+            btn1.Location = new Point(554, 279);
             btn1.Name = "btn1";
             btn1.Size = new Size(75, 75);
             btn1.TabIndex = 8;
@@ -153,7 +184,7 @@
             // btn2
             // 
             btn2.Font = new Font("Segoe UI", 36F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btn2.Location = new Point(628, 324);
+            btn2.Location = new Point(635, 279);
             btn2.Name = "btn2";
             btn2.Size = new Size(75, 75);
             btn2.TabIndex = 9;
@@ -163,7 +194,7 @@
             // btn3
             // 
             btn3.Font = new Font("Segoe UI", 36F);
-            btn3.Location = new Point(709, 324);
+            btn3.Location = new Point(716, 279);
             btn3.Name = "btn3";
             btn3.Size = new Size(75, 75);
             btn3.TabIndex = 10;
@@ -173,7 +204,7 @@
             // btn4
             // 
             btn4.Font = new Font("Segoe UI", 36F);
-            btn4.Location = new Point(547, 405);
+            btn4.Location = new Point(554, 360);
             btn4.Name = "btn4";
             btn4.Size = new Size(75, 75);
             btn4.TabIndex = 11;
@@ -183,7 +214,7 @@
             // btn5
             // 
             btn5.Font = new Font("Segoe UI", 36F);
-            btn5.Location = new Point(628, 405);
+            btn5.Location = new Point(635, 360);
             btn5.Name = "btn5";
             btn5.Size = new Size(75, 75);
             btn5.TabIndex = 12;
@@ -193,7 +224,7 @@
             // btn6
             // 
             btn6.Font = new Font("Segoe UI", 36F);
-            btn6.Location = new Point(709, 405);
+            btn6.Location = new Point(716, 360);
             btn6.Name = "btn6";
             btn6.Size = new Size(75, 75);
             btn6.TabIndex = 13;
@@ -203,7 +234,7 @@
             // btn7
             // 
             btn7.Font = new Font("Segoe UI", 36F);
-            btn7.Location = new Point(547, 486);
+            btn7.Location = new Point(554, 441);
             btn7.Name = "btn7";
             btn7.Size = new Size(75, 75);
             btn7.TabIndex = 14;
@@ -213,7 +244,7 @@
             // btn8
             // 
             btn8.Font = new Font("Segoe UI", 36F);
-            btn8.Location = new Point(628, 486);
+            btn8.Location = new Point(635, 441);
             btn8.Name = "btn8";
             btn8.Size = new Size(75, 75);
             btn8.TabIndex = 15;
@@ -223,7 +254,7 @@
             // btn9
             // 
             btn9.Font = new Font("Segoe UI", 36F);
-            btn9.Location = new Point(709, 486);
+            btn9.Location = new Point(716, 441);
             btn9.Name = "btn9";
             btn9.Size = new Size(75, 75);
             btn9.TabIndex = 16;
@@ -233,7 +264,7 @@
             // btnBack
             // 
             btnBack.Image = (Image)resources.GetObject("btnBack.Image");
-            btnBack.Location = new Point(547, 260);
+            btnBack.Location = new Point(554, 215);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(50, 50);
             btnBack.TabIndex = 17;
@@ -241,7 +272,7 @@
             // 
             // btnErase
             // 
-            btnErase.Location = new Point(733, 260);
+            btnErase.Location = new Point(740, 215);
             btnErase.Name = "btnErase";
             btnErase.Size = new Size(50, 50);
             btnErase.TabIndex = 18;
@@ -250,7 +281,7 @@
             // 
             // btnPencil
             // 
-            btnPencil.Location = new Point(671, 260);
+            btnPencil.Location = new Point(678, 215);
             btnPencil.Name = "btnPencil";
             btnPencil.Size = new Size(50, 50);
             btnPencil.TabIndex = 19;
@@ -259,7 +290,7 @@
             // 
             // btnClue
             // 
-            btnClue.Location = new Point(609, 260);
+            btnClue.Location = new Point(616, 215);
             btnClue.Name = "btnClue";
             btnClue.Size = new Size(50, 50);
             btnClue.TabIndex = 20;
@@ -268,13 +299,52 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnTournament);
+            panel1.Controls.Add(lblUserStatus);
+            panel1.Controls.Add(btnDailyChallenge);
+            panel1.Controls.Add(lblClassica);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(btnRegistration);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(822, 85);
             panel1.TabIndex = 21;
+            // 
+            // btnTournament
+            // 
+            btnTournament.AutoSize = true;
+            btnTournament.Location = new Point(414, 38);
+            btnTournament.Name = "btnTournament";
+            btnTournament.Size = new Size(47, 15);
+            btnTournament.TabIndex = 6;
+            btnTournament.Text = "Турнир";
+            // 
+            // lblUserStatus
+            // 
+            lblUserStatus.AutoSize = true;
+            lblUserStatus.Location = new Point(672, 38);
+            lblUserStatus.Name = "lblUserStatus";
+            lblUserStatus.Size = new Size(38, 15);
+            lblUserStatus.TabIndex = 5;
+            lblUserStatus.Text = "label3";
+            // 
+            // btnDailyChallenge
+            // 
+            btnDailyChallenge.AutoSize = true;
+            btnDailyChallenge.Location = new Point(467, 38);
+            btnDailyChallenge.Name = "btnDailyChallenge";
+            btnDailyChallenge.Size = new Size(136, 15);
+            btnDailyChallenge.TabIndex = 3;
+            btnDailyChallenge.Text = "Ежедневное испытание";
+            // 
+            // lblClassica
+            // 
+            lblClassica.AutoSize = true;
+            lblClassica.Location = new Point(223, 38);
+            lblClassica.Name = "lblClassica";
+            lblClassica.Size = new Size(58, 15);
+            lblClassica.TabIndex = 2;
+            lblClassica.Text = "Классика";
             // 
             // label2
             // 
@@ -285,19 +355,9 @@
             label2.TabIndex = 1;
             label2.Text = "Sudoku";
             // 
-            // btnRegistration
-            // 
-            btnRegistration.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnRegistration.Location = new Point(609, 25);
-            btnRegistration.Name = "btnRegistration";
-            btnRegistration.Size = new Size(192, 35);
-            btnRegistration.TabIndex = 0;
-            btnRegistration.Text = "Регистрация/вход";
-            btnRegistration.UseVisualStyleBackColor = true;
-            // 
             // point
             // 
-            point.Location = new Point(646, 253);
+            point.Location = new Point(653, 208);
             point.Name = "point";
             point.Size = new Size(20, 20);
             point.TabIndex = 22;
@@ -309,7 +369,7 @@
             btnPause.AutoSize = true;
             btnPause.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             btnPause.Image = (Image)resources.GetObject("btnPause.Image");
-            btnPause.Location = new Point(721, 218);
+            btnPause.Location = new Point(728, 173);
             btnPause.Name = "btnPause";
             btnPause.Size = new Size(36, 36);
             btnPause.TabIndex = 24;
@@ -317,7 +377,7 @@
             // 
             // lblTimer
             // 
-            lblTimer.Location = new Point(709, 192);
+            lblTimer.Location = new Point(727, 147);
             lblTimer.Name = "lblTimer";
             lblTimer.Size = new Size(63, 15);
             lblTimer.TabIndex = 25;
@@ -325,17 +385,265 @@
             // 
             // lblNum_of_errors
             // 
-            lblNum_of_errors.Location = new Point(534, 192);
+            lblNum_of_errors.Location = new Point(554, 147);
             lblNum_of_errors.Name = "lblNum_of_errors";
             lblNum_of_errors.Size = new Size(63, 15);
             lblNum_of_errors.TabIndex = 26;
             lblNum_of_errors.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // btnNewGame
+            // 
+            btnNewGame.Location = new Point(554, 556);
+            btnNewGame.Name = "btnNewGame";
+            btnNewGame.Size = new Size(237, 40);
+            btnNewGame.TabIndex = 27;
+            btnNewGame.Text = "Новая игра";
+            btnNewGame.UseVisualStyleBackColor = true;
+            // 
+            // btnSaveGame
+            // 
+            btnSaveGame.Location = new Point(553, 602);
+            btnSaveGame.Name = "btnSaveGame";
+            btnSaveGame.Size = new Size(237, 40);
+            btnSaveGame.TabIndex = 28;
+            btnSaveGame.Text = "Сохранить";
+            btnSaveGame.UseVisualStyleBackColor = true;
+            // 
+            // pnlOverlay
+            // 
+            pnlOverlay.BackColor = Color.FromArgb(192, 190, 190);
+            pnlOverlay.Controls.Add(pnlVictoryCard);
+            pnlOverlay.Dock = DockStyle.Fill;
+            pnlOverlay.Location = new Point(0, 85);
+            pnlOverlay.Name = "pnlOverlay";
+            pnlOverlay.Size = new Size(822, 663);
+            pnlOverlay.TabIndex = 29;
+            pnlOverlay.Visible = false;
+            // 
+            // pnlVictoryCard
+            // 
+            pnlVictoryCard.BackColor = Color.White;
+            pnlVictoryCard.Controls.Add(lblWinTime);
+            pnlVictoryCard.Controls.Add(lblWinErrors);
+            pnlVictoryCard.Controls.Add(btnPlayAgain);
+            pnlVictoryCard.Controls.Add(label7);
+            pnlVictoryCard.Controls.Add(tableLayoutPanel2);
+            pnlVictoryCard.Controls.Add(tableLayoutPanel1);
+            pnlVictoryCard.Controls.Add(label4);
+            pnlVictoryCard.Controls.Add(label3);
+            pnlVictoryCard.Location = new Point(78, 71);
+            pnlVictoryCard.Name = "pnlVictoryCard";
+            pnlVictoryCard.Size = new Size(666, 521);
+            pnlVictoryCard.TabIndex = 0;
+            // 
+            // lblWinTime
+            // 
+            lblWinTime.AutoSize = true;
+            lblWinTime.Location = new Point(367, 77);
+            lblWinTime.Name = "lblWinTime";
+            lblWinTime.Size = new Size(0, 15);
+            lblWinTime.TabIndex = 9;
+            // 
+            // lblWinErrors
+            // 
+            lblWinErrors.AutoSize = true;
+            lblWinErrors.Location = new Point(575, 72);
+            lblWinErrors.Name = "lblWinErrors";
+            lblWinErrors.Size = new Size(0, 15);
+            lblWinErrors.TabIndex = 8;
+            // 
+            // btnPlayAgain
+            // 
+            btnPlayAgain.Location = new Point(431, 430);
+            btnPlayAgain.Name = "btnPlayAgain";
+            btnPlayAgain.Size = new Size(134, 23);
+            btnPlayAgain.TabIndex = 7;
+            btnPlayAgain.Text = "Новая игра";
+            btnPlayAgain.UseVisualStyleBackColor = true;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(389, 264);
+            label7.Name = "label7";
+            label7.Size = new Size(68, 15);
+            label7.TabIndex = 6;
+            label7.Text = "Статистика";
+            // 
+            // tableLayoutPanel2
+            // 
+            tableLayoutPanel2.ColumnCount = 2;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 71.5F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28.5F));
+            tableLayoutPanel2.Controls.Add(lblStatSeries, 1, 3);
+            tableLayoutPanel2.Controls.Add(label14, 0, 3);
+            tableLayoutPanel2.Controls.Add(lblStatScore, 1, 2);
+            tableLayoutPanel2.Controls.Add(label12, 0, 2);
+            tableLayoutPanel2.Controls.Add(lblStatTime, 1, 1);
+            tableLayoutPanel2.Controls.Add(label10, 0, 1);
+            tableLayoutPanel2.Controls.Add(lblStatLevel, 1, 0);
+            tableLayoutPanel2.Controls.Add(label8, 0, 0);
+            tableLayoutPanel2.Location = new Point(370, 294);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 4;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel2.Size = new Size(252, 111);
+            tableLayoutPanel2.TabIndex = 5;
+            // 
+            // lblStatSeries
+            // 
+            lblStatSeries.AutoSize = true;
+            lblStatSeries.Location = new Point(183, 90);
+            lblStatSeries.Name = "lblStatSeries";
+            lblStatSeries.Size = new Size(44, 15);
+            lblStatSeries.TabIndex = 7;
+            lblStatSeries.Text = "label15";
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(3, 90);
+            label14.Name = "label14";
+            label14.Size = new Size(166, 15);
+            label14.TabIndex = 6;
+            label14.Text = "Серия правильных решений";
+            // 
+            // lblStatScore
+            // 
+            lblStatScore.AutoSize = true;
+            lblStatScore.Location = new Point(183, 70);
+            lblStatScore.Name = "lblStatScore";
+            lblStatScore.Size = new Size(44, 15);
+            lblStatScore.TabIndex = 5;
+            lblStatScore.Text = "label13";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(3, 70);
+            label12.Name = "label12";
+            label12.Size = new Size(36, 15);
+            label12.TabIndex = 4;
+            label12.Text = "Счет ";
+            // 
+            // lblStatTime
+            // 
+            lblStatTime.AutoSize = true;
+            lblStatTime.Location = new Point(183, 35);
+            lblStatTime.Name = "lblStatTime";
+            lblStatTime.Size = new Size(44, 15);
+            lblStatTime.TabIndex = 3;
+            lblStatTime.Text = "label11";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(3, 35);
+            label10.Name = "label10";
+            label10.Size = new Size(45, 15);
+            label10.TabIndex = 2;
+            label10.Text = "Время ";
+            // 
+            // lblStatLevel
+            // 
+            lblStatLevel.AutoSize = true;
+            lblStatLevel.Location = new Point(183, 0);
+            lblStatLevel.Name = "lblStatLevel";
+            lblStatLevel.Size = new Size(38, 15);
+            lblStatLevel.TabIndex = 1;
+            lblStatLevel.Text = "label9";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(3, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(56, 15);
+            label8.TabIndex = 0;
+            label8.Text = "Уровень ";
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 71.0317459F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28.9682541F));
+            tableLayoutPanel1.Controls.Add(lblTournScore, 1, 1);
+            tableLayoutPanel1.Controls.Add(label6, 0, 1);
+            tableLayoutPanel1.Controls.Add(lblTournPlace, 1, 0);
+            tableLayoutPanel1.Controls.Add(label5, 0, 0);
+            tableLayoutPanel1.Location = new Point(370, 132);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Size = new Size(252, 100);
+            tableLayoutPanel1.TabIndex = 4;
+            // 
+            // lblTournScore
+            // 
+            lblTournScore.AutoSize = true;
+            lblTournScore.Location = new Point(182, 50);
+            lblTournScore.Name = "lblTournScore";
+            lblTournScore.Size = new Size(42, 15);
+            lblTournScore.TabIndex = 5;
+            lblTournScore.Text = "Место";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(3, 50);
+            label6.Name = "label6";
+            label6.Size = new Size(102, 15);
+            label6.TabIndex = 4;
+            label6.Text = "Суммарный счет";
+            // 
+            // lblTournPlace
+            // 
+            lblTournPlace.AutoSize = true;
+            lblTournPlace.Location = new Point(182, 0);
+            lblTournPlace.Name = "lblTournPlace";
+            lblTournPlace.Size = new Size(13, 15);
+            lblTournPlace.TabIndex = 3;
+            lblTournPlace.Text = "1";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(3, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(42, 15);
+            label5.TabIndex = 2;
+            label5.Text = "Место";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(398, 104);
+            label4.Name = "label4";
+            label4.Size = new Size(47, 15);
+            label4.TabIndex = 1;
+            label4.Text = "Турнир";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(407, 52);
+            label3.Name = "label3";
+            label3.Size = new Size(162, 15);
+            label3.TabIndex = 0;
+            label3.Text = "Полученные очки за судоку";
+            // 
             // Sudoku
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(822, 643);
+            ClientSize = new Size(822, 748);
+            Controls.Add(pnlOverlay);
+            Controls.Add(btnSaveGame);
+            Controls.Add(btnNewGame);
             Controls.Add(lblNum_of_errors);
             Controls.Add(lblTimer);
             Controls.Add(btnPause);
@@ -367,6 +675,14 @@
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            pnlOverlay.ResumeLayout(false);
+            pnlVictoryCard.ResumeLayout(false);
+            pnlVictoryCard.PerformLayout();
+            tableLayoutPanel2.ResumeLayout(false);
+            tableLayoutPanel2.PerformLayout();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -401,5 +717,33 @@
         private Button btnPause;
         private Label lblTimer;
         private Label lblNum_of_errors;
+        private Label label5;
+        private Label btnDailyChallenge;
+        private Label lblClassica;
+        private Label lblUserStatus;
+        private Button btnNewGame;
+        private Button btnSaveGame;
+        private Label btnTournament;
+        private Panel pnlOverlay;
+        private Panel pnlVictoryCard;
+        private Label label4;
+        private Label label3;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Label lblTournPlace;
+        private Label lblTournScore;
+        private Label label6;
+        private Label label7;
+        private TableLayoutPanel tableLayoutPanel2;
+        private Label lblStatSeries;
+        private Label label14;
+        private Label lblStatScore;
+        private Label label12;
+        private Label lblStatTime;
+        private Label label10;
+        private Label lblStatLevel;
+        private Label label8;
+        private Button btnPlayAgain;
+        private Label lblWinTime;
+        private Label lblWinErrors;
     }
 }

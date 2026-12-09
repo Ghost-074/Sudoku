@@ -1,12 +1,50 @@
+using Sudoku.Models;
+
 namespace Sudoku
 {
     public partial class Sudoku : Form
     {
+        private int currentUserId;
+        private string currentUserLogin;
+        public Sudoku(int userId, string userLogin)
+        {
+            InitializeComponent();
+            SetupTimerAndPause();
+
+            currentUserId = userId;
+            currentUserLogin = userLogin;
+
+            ConfigureInterfaceByRole();
+            this.Text = $"Судоку - Игрок: {currentUserLogin}";
+        }
+
+        private void ConfigureInterfaceByRole()
+        {
+            if (currentUserId == 0)
+            {
+                lblUserStatus.Text = "Регистрация / Вход";
+
+                btnSaveGame.Visible = false;
+
+                btnTournament.Visible = false;
+                btnDailyChallenge.Visible = false;
+            }
+            else
+            {
+                lblUserStatus.Text = currentUserLogin;
+
+                btnSaveGame.Visible = true;
+
+                btnTournament.Visible = true;
+                btnDailyChallenge.Visible = true;
+            }
+        }
 
         private int[,] solutionBoard = new int[9, 9];
         private int[,] playableBoard = new int[9, 9];
         private bool[,] isInitialCell = new bool[9, 9];
 
+        private int currentDifficultyCells = 30;
         private int errorCount = 0;
 
         private bool isPencilMode = false;
@@ -26,18 +64,9 @@ namespace Sudoku
             public Color ForeColor;
             public Font Font;
         }
-        private int currentUserId;
-        private string currentUserLogin;
 
-        public Sudoku(int userId, string userLogin)
-        {
-            InitializeComponent();
-            SetupTimerAndPause();
 
-            currentUserId = userId;
-            currentUserLogin = userLogin;
-            this.Text = $"Судоку - Игрок: {currentUserLogin}";
-        }
+
 
         private void SetupTimerAndPause()
         {
@@ -72,7 +101,7 @@ namespace Sudoku
         {
             SetupSudokuGrid();
             BindEvents();
-            GenerateNewGame(30);
+            GenerateNewGame(1);
         }
         private void GameTimer_Tick(object sender, EventArgs e)
         {
@@ -475,10 +504,166 @@ namespace Sudoku
         private void CheckWinCondition()
         {
             for (int r = 0; r < 9; r++)
+            {
                 for (int c = 0; c < 9; c++)
+                {
                     if (playableBoard[r, c] != solutionBoard[r, c])
                         return;
-            MessageBox.Show("Поздравляем! Вы успешно решили судоку!", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+            }
+
+
+            gameTimer.Stop();
+
+            int currentLevelId = GetLevelIdByCells(currentDifficultyCells);
+            int finalScore = CalculateAndShowStats(currentLevelId);
+
+            SaveGameResultToDatabase(finalScore);
+
+            pnlOverlay.Visible = true;
+            pnlOverlay.BringToFront();
+            pnlVictoryCard.BringToFront();
+
+            StartVictoryAnimation();
+        }
+
+        private int GetLevelIdByCells(int cellsToRemove)
+        {
+            switch (cellsToRemove)
+            {
+                case 30: return 1; // Легкий
+                case 40: return 2; // Средний
+                case 48: return 3; // Сложный
+                case 54: return 4; // Эксперт
+                case 58: return 5; // Мастер
+                case 62: return 6; // Эпический
+                default: return 1;
+            }
+        }
+
+        private int CalculateAndShowStats(int levelId)
+        {
+            int basePoints = 0;
+            string difficultyName = "";
+
+            switch (levelId)
+            {
+                case 1: basePoints = 100; difficultyName = "Легкий"; break;
+                case 2: basePoints = 200; difficultyName = "Средний"; break;
+                case 3: basePoints = 350; difficultyName = "Сложный"; break;
+                case 4: basePoints = 500; difficultyName = "Эксперт"; break;
+                case 5: basePoints = 750; difficultyName = "Мастер"; break;
+                case 6: basePoints = 1000; difficultyName = "Эпический"; break;
+            }
+
+            // Штрафы (время и ошибки)
+            int timePenalty = elapsedSeconds / 10;
+            int errorPenalty = errorCount * 50;
+            int finalScore = Math.Max(0, basePoints - timePenalty - errorPenalty);
+
+            lblWinTime.Text = $"Время: {lblTimer.Text}";
+            lblWinErrors.Text = $"Ошибки: {errorCount} / 3";
+
+            lblStatLevel.Text = difficultyName;
+            lblStatTime.Text = $"{elapsedSeconds / 60:D2}:{elapsedSeconds % 60:D2}";
+            lblStatScore.Text = finalScore.ToString();
+
+            // Запросы к БД для получения Серии и Турнира
+            if (currentUserId == 0) // Если гость
+            {
+                lblStatSeries.Text = "-";
+                lblTournPlace.Text = "Гость не участвует";
+                lblTournScore.Text = "-";
+            }
+            else
+            {
+                using (var db = new SudokuContext())
+                {
+                    try
+                    {
+                        var userSeries = db.Series.FirstOrDefault(s => s.UserId == currentUserId);
+                        lblStatSeries.Text = userSeries != null ? userSeries.CurrentCount.ToString() : "0";
+
+                        // 2. Турнир
+                        DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+
+                        var activeTournament = db.Tournaments
+                            .FirstOrDefault(t => today >= t.StartDate && today <= t.EndDate);
+
+                        if (activeTournament != null)
+                        {
+                            // Считаем, сколько людей решили быстрее нас
+                            var fasterCount = db.TournamentResults
+                                .Count(tr => tr.TournamentId == activeTournament.Id && tr.SolutionTime < TimeSpan.FromSeconds(elapsedSeconds));
+
+                            lblTournPlace.Text = $"{fasterCount + 1} место";
+                            lblTournScore.Text = $"+{finalScore}";
+                        }
+                        else
+                        {
+                            lblTournPlace.Text = "Нет активного турнира";
+                            lblTournScore.Text = "-";
+                        }
+                    }
+                    catch
+                    {
+                        lblStatSeries.Text = "-";
+                        lblTournPlace.Text = "-";
+                        lblTournScore.Text = "-";
+                    }
+                }
+            }
+
+            return finalScore;
+        }
+        private void SaveGameResultToDatabase(int score)
+        {
+            if (currentUserId == 0) return; // Гости не сохраняются
+
+            using (var db = new SudokuContext())
+            {
+                try
+                {
+                    // 1. Обновляем таблицу series (серия)
+                    var userSeries = db.Series.FirstOrDefault(s => s.UserId == currentUserId);
+                    if (userSeries == null)
+                    {
+                        userSeries = new Series { UserId = currentUserId, CurrentCount = 1, MaxCount = 1 };
+                        db.Series.Add(userSeries);
+                    }
+                    else
+                    {
+                        userSeries.CurrentCount += 1;
+                        if (userSeries.CurrentCount > userSeries.MaxCount)
+                            userSeries.MaxCount = userSeries.CurrentCount;
+                    }
+
+                    // 2. Записываем в турнир (если он идет)
+                    DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+
+                    var activeTournament = db.Tournaments
+                        .FirstOrDefault(t => today >= t.StartDate && today <= t.EndDate);
+
+                    if (activeTournament != null)
+                    {
+                        var result = new TournamentResult
+                        {
+                            UserId = currentUserId,
+                            TournamentId = activeTournament.Id,
+                            SolutionTime = TimeSpan.FromSeconds(elapsedSeconds),
+                            IsSolved = true
+                        };
+                        db.TournamentResults.Add(result);
+                    }
+
+                    db.SaveChanges();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка сохранения: {ex.Message}");
+                }
+            }
         }
     }
 }

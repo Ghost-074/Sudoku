@@ -29,21 +29,22 @@
         private void InitializeComponent()
         {
             pnlRegister = new Panel();
-            lable = new Label();
-            txtRegLogin = new TextBox();
-            txtRegPhone = new TextBox();
-            txtRegPass = new TextBox();
-            txtRegPassConfirm = new TextBox();
-            chkAgree = new CheckBox();
-            btnRegister = new Button();
             pnlLogin = new Panel();
-            label1 = new Label();
-            txtLoginPass = new TextBox();
-            txtLoginPhone = new TextBox();
-            lblForgotPass = new Label();
-            btnLogin = new Button();
+            btnGuest = new Button();
             lblGoToRegister = new Label();
+            btnLogin = new Button();
+            lblForgotPass = new Label();
+            txtLoginPhone = new TextBox();
+            txtLoginPass = new TextBox();
+            label1 = new Label();
             lblBackToLogin = new Label();
+            btnRegister = new Button();
+            chkAgree = new CheckBox();
+            txtRegPassConfirm = new TextBox();
+            txtRegPass = new TextBox();
+            txtRegPhone = new TextBox();
+            txtRegLogin = new TextBox();
+            lable = new Label();
             pnlRegister.SuspendLayout();
             pnlLogin.SuspendLayout();
             SuspendLayout();
@@ -64,70 +65,9 @@
             pnlRegister.Size = new Size(334, 411);
             pnlRegister.TabIndex = 1;
             // 
-            // lable
-            // 
-            lable.AutoSize = true;
-            lable.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            lable.Location = new Point(106, 50);
-            lable.Name = "lable";
-            lable.Size = new Size(121, 25);
-            lable.TabIndex = 3;
-            lable.Text = "Регистрация";
-            // 
-            // txtRegLogin
-            // 
-            txtRegLogin.Location = new Point(54, 95);
-            txtRegLogin.Name = "txtRegLogin";
-            txtRegLogin.PlaceholderText = "Логин";
-            txtRegLogin.Size = new Size(243, 23);
-            txtRegLogin.TabIndex = 4;
-            // 
-            // txtRegPhone
-            // 
-            txtRegPhone.Location = new Point(54, 134);
-            txtRegPhone.Name = "txtRegPhone";
-            txtRegPhone.PlaceholderText = "Телефон";
-            txtRegPhone.Size = new Size(243, 23);
-            txtRegPhone.TabIndex = 5;
-            // 
-            // txtRegPass
-            // 
-            txtRegPass.Location = new Point(54, 173);
-            txtRegPass.Name = "txtRegPass";
-            txtRegPass.PlaceholderText = "Пароль";
-            txtRegPass.Size = new Size(243, 23);
-            txtRegPass.TabIndex = 6;
-            // 
-            // txtRegPassConfirm
-            // 
-            txtRegPassConfirm.Location = new Point(54, 212);
-            txtRegPassConfirm.Name = "txtRegPassConfirm";
-            txtRegPassConfirm.PlaceholderText = "Подтвердите пароль";
-            txtRegPassConfirm.Size = new Size(243, 23);
-            txtRegPassConfirm.TabIndex = 7;
-            // 
-            // chkAgree
-            // 
-            chkAgree.AutoSize = true;
-            chkAgree.Location = new Point(88, 251);
-            chkAgree.Name = "chkAgree";
-            chkAgree.Size = new Size(158, 19);
-            chkAgree.TabIndex = 8;
-            chkAgree.Text = "Я согласен с политикой";
-            chkAgree.UseVisualStyleBackColor = true;
-            // 
-            // btnRegister
-            // 
-            btnRegister.Location = new Point(106, 287);
-            btnRegister.Name = "btnRegister";
-            btnRegister.Size = new Size(132, 46);
-            btnRegister.TabIndex = 9;
-            btnRegister.Text = "Зарегистрироваться";
-            btnRegister.UseVisualStyleBackColor = true;
-            btnRegister.Click += btnRegister_Click;
-            // 
             // pnlLogin
             // 
+            pnlLogin.Controls.Add(btnGuest);
             pnlLogin.Controls.Add(lblGoToRegister);
             pnlLogin.Controls.Add(btnLogin);
             pnlLogin.Controls.Add(lblForgotPass);
@@ -140,15 +80,57 @@
             pnlLogin.Size = new Size(334, 411);
             pnlLogin.TabIndex = 0;
             // 
-            // label1
+            // btnGuest
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label1.Location = new Point(54, 63);
-            label1.Name = "label1";
-            label1.Size = new Size(226, 25);
-            label1.TabIndex = 2;
-            label1.Text = "Войти в личный кабинет";
+            btnGuest.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnGuest.Location = new Point(86, 306);
+            btnGuest.Name = "btnGuest";
+            btnGuest.Size = new Size(163, 47);
+            btnGuest.TabIndex = 8;
+            btnGuest.Text = "Войти как гость";
+            btnGuest.UseVisualStyleBackColor = true;
+            btnGuest.Click += btnGuest_Click;
+            // 
+            // lblGoToRegister
+            // 
+            lblGoToRegister.AutoSize = true;
+            lblGoToRegister.Location = new Point(64, 361);
+            lblGoToRegister.Name = "lblGoToRegister";
+            lblGoToRegister.Size = new Size(206, 15);
+            lblGoToRegister.TabIndex = 7;
+            lblGoToRegister.Text = "Впервые у нас? Зарегистрироваться";
+            lblGoToRegister.Click += lblGoToRegister_Click;
+            // 
+            // btnLogin
+            // 
+            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnLogin.Location = new Point(86, 253);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(163, 47);
+            btnLogin.TabIndex = 6;
+            btnLogin.Text = "Войти";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
+            // 
+            // lblForgotPass
+            // 
+            lblForgotPass.AutoSize = true;
+            lblForgotPass.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            lblForgotPass.Location = new Point(105, 230);
+            lblForgotPass.Name = "lblForgotPass";
+            lblForgotPass.Size = new Size(124, 20);
+            lblForgotPass.TabIndex = 5;
+            lblForgotPass.Text = "Забыли пароль?";
+            // 
+            // txtLoginPhone
+            // 
+            txtLoginPhone.BackColor = Color.White;
+            txtLoginPhone.BorderStyle = BorderStyle.FixedSingle;
+            txtLoginPhone.Location = new Point(54, 120);
+            txtLoginPhone.Name = "txtLoginPhone";
+            txtLoginPhone.PlaceholderText = "Телефон";
+            txtLoginPhone.Size = new Size(226, 23);
+            txtLoginPhone.TabIndex = 4;
             // 
             // txtLoginPass
             // 
@@ -161,46 +143,15 @@
             txtLoginPass.Size = new Size(226, 23);
             txtLoginPass.TabIndex = 3;
             // 
-            // txtLoginPhone
+            // label1
             // 
-            txtLoginPhone.BackColor = Color.White;
-            txtLoginPhone.BorderStyle = BorderStyle.FixedSingle;
-            txtLoginPhone.Location = new Point(54, 120);
-            txtLoginPhone.Name = "txtLoginPhone";
-            txtLoginPhone.PlaceholderText = "Телефон";
-            txtLoginPhone.Size = new Size(226, 23);
-            txtLoginPhone.TabIndex = 4;
-            // 
-            // lblForgotPass
-            // 
-            lblForgotPass.AutoSize = true;
-            lblForgotPass.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            lblForgotPass.Location = new Point(105, 230);
-            lblForgotPass.Name = "lblForgotPass";
-            lblForgotPass.Size = new Size(124, 20);
-            lblForgotPass.TabIndex = 5;
-            lblForgotPass.Text = "Забыли пароль?";
-            // 
-            // btnLogin
-            // 
-            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnLogin.Location = new Point(105, 282);
-            btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(124, 47);
-            btnLogin.TabIndex = 6;
-            btnLogin.Text = "Войти";
-            btnLogin.UseVisualStyleBackColor = true;
-            btnLogin.Click += btnLogin_Click;
-            // 
-            // lblGoToRegister
-            // 
-            lblGoToRegister.AutoSize = true;
-            lblGoToRegister.Location = new Point(64, 361);
-            lblGoToRegister.Name = "lblGoToRegister";
-            lblGoToRegister.Size = new Size(206, 15);
-            lblGoToRegister.TabIndex = 7;
-            lblGoToRegister.Text = "Впервые у нас? Зарегистрироваться";
-            lblGoToRegister.Click += lblGoToRegister_Click;
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label1.Location = new Point(54, 63);
+            label1.Name = "label1";
+            label1.Size = new Size(226, 25);
+            label1.TabIndex = 2;
+            label1.Text = "Войти в личный кабинет";
             // 
             // lblBackToLogin
             // 
@@ -211,6 +162,68 @@
             lblBackToLogin.TabIndex = 10;
             lblBackToLogin.Text = "Уже есть аккаунт? Войти";
             lblBackToLogin.Click += lblBackToLogin_Click;
+            // 
+            // btnRegister
+            // 
+            btnRegister.Location = new Point(106, 287);
+            btnRegister.Name = "btnRegister";
+            btnRegister.Size = new Size(132, 46);
+            btnRegister.TabIndex = 9;
+            btnRegister.Text = "Зарегистрироваться";
+            btnRegister.UseVisualStyleBackColor = true;
+            btnRegister.Click += btnRegister_Click;
+            // 
+            // chkAgree
+            // 
+            chkAgree.AutoSize = true;
+            chkAgree.Location = new Point(88, 251);
+            chkAgree.Name = "chkAgree";
+            chkAgree.Size = new Size(158, 19);
+            chkAgree.TabIndex = 8;
+            chkAgree.Text = "Я согласен с политикой";
+            chkAgree.UseVisualStyleBackColor = true;
+            // 
+            // txtRegPassConfirm
+            // 
+            txtRegPassConfirm.Location = new Point(54, 212);
+            txtRegPassConfirm.Name = "txtRegPassConfirm";
+            txtRegPassConfirm.PlaceholderText = "Подтвердите пароль";
+            txtRegPassConfirm.Size = new Size(243, 23);
+            txtRegPassConfirm.TabIndex = 7;
+            // 
+            // txtRegPass
+            // 
+            txtRegPass.Location = new Point(54, 173);
+            txtRegPass.Name = "txtRegPass";
+            txtRegPass.PlaceholderText = "Пароль";
+            txtRegPass.Size = new Size(243, 23);
+            txtRegPass.TabIndex = 6;
+            // 
+            // txtRegPhone
+            // 
+            txtRegPhone.Location = new Point(54, 134);
+            txtRegPhone.Name = "txtRegPhone";
+            txtRegPhone.PlaceholderText = "Телефон";
+            txtRegPhone.Size = new Size(243, 23);
+            txtRegPhone.TabIndex = 5;
+            // 
+            // txtRegLogin
+            // 
+            txtRegLogin.Location = new Point(54, 95);
+            txtRegLogin.Name = "txtRegLogin";
+            txtRegLogin.PlaceholderText = "Логин";
+            txtRegLogin.Size = new Size(243, 23);
+            txtRegLogin.TabIndex = 4;
+            // 
+            // lable
+            // 
+            lable.AutoSize = true;
+            lable.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            lable.Location = new Point(106, 50);
+            lable.Name = "lable";
+            lable.Size = new Size(121, 25);
+            lable.TabIndex = 3;
+            lable.Text = "Регистрация";
             // 
             // LoginForm
             // 
@@ -250,5 +263,6 @@
         private TextBox txtRegPhone;
         private TextBox txtRegLogin;
         private Label lable;
+        private Button btnGuest;
     }
 }
